@@ -738,6 +738,63 @@ html,body{overflow-x:clip}
 .alt-b .btn{justify-content:center;padding:13px 10px;font-size:14px;text-decoration:none}
 .alt-b .btn .ico{width:17px;height:17px}
 @media(max-width:420px){.alt-b{grid-template-columns:1fr}}
+
+/* ===== Header v11 ===== */
+nav{top:14px;padding:10px 10px 10px 14px;border-radius:22px;border:1px solid transparent;transition:transform .55s cubic-bezier(.2,.8,.2,1),background .4s,box-shadow .4s,border-color .4s,top .4s;gap:18px}
+nav.scrolled{background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-color:rgba(31,42,55,.06);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px -22px rgba(31,42,55,.35)}
+nav.hide{transform:translate(-50%,-140%)}
+nav.on-dark.scrolled{background:rgba(18,23,34,.78);border-color:rgba(255,255,255,.08);box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:16px;color:#fff;background:linear-gradient(135deg,var(--ink),#3b4a63);position:relative;overflow:hidden;transition:.5s}
+.brand-mark::after{content:'';position:absolute;inset:-50%;background:linear-gradient(120deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);transform:translateX(-100%);transition:transform .9s}
+.brand:hover .brand-mark::after{transform:translateX(100%)}
+.brand:hover .brand-mark{transform:rotate(-6deg)}
+.brand-txt{display:flex;flex-direction:column;line-height:1.05}
+.brand-txt b{font-family:var(--serif);font-size:19px;letter-spacing:2.6px;font-weight:700;color:var(--ink);transition:color .4s}
+.brand-txt small{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin-top:4px;transition:color .4s}
+.nav-links{position:relative;gap:2px;padding:4px;border-radius:16px}
+.nav-links li{position:relative;z-index:1}
+.nav-links a{display:block;font-size:14px;font-weight:600;color:#4b5563;padding:9px 15px;border-radius:12px;transition:color .35s}
+.nav-links a:hover{background:transparent;color:var(--ink)}
+.nav-links a.active{background:transparent;color:#fff}
+.nav-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:12px;background:var(--ink);z-index:0;opacity:0;transition:left .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),opacity .3s,background .4s;box-shadow:0 8px 18px -8px rgba(31,42,55,.6)}
+.nav-pill.show{opacity:1}
+.nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.nav-status{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#2f6a43;background:#e5f5ea;padding:7px 12px;border-radius:30px}
+.nav-status i{width:7px;height:7px;border-radius:50%;background:#3aa55d;animation:pulse 2s infinite}
+.nav-cta{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:11px 18px;border-radius:14px;transition:.35s;position:relative;overflow:hidden}
+.nav-cta::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,#1f9d55,#25d366);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.nav-cta:hover::before{transform:none}
+.nav-cta>*{position:relative}
+.nav-cta .ico{width:17px;height:17px}
+.nav-cta:hover{box-shadow:0 12px 26px -10px rgba(37,211,102,.7);transform:translateY(-1px)}
+/* on dark sections */
+nav.on-dark .brand-txt b{color:#fff}
+nav.on-dark .brand-txt small{color:#9aa3b0}
+nav.on-dark .brand-mark{background:linear-gradient(135deg,#fff,#dfe5ee);color:var(--ink)}
+nav.on-dark .nav-links a{color:#c3cad5}
+nav.on-dark .nav-links a:hover{color:#fff}
+nav.on-dark .nav-links a.active{color:var(--ink)}
+nav.on-dark .nav-pill{background:#fff}
+nav.on-dark .nav-cta{background:#fff;color:var(--ink)}
+nav.on-dark .nav-cta:hover{color:#fff}
+nav.on-dark .nav-status{background:rgba(58,165,93,.18);color:#8fe0a9}
+nav.on-dark .burger{background:#fff}
+nav.on-dark .burger span{background:var(--ink)}
+@media(max-width:1180px){.nav-status{display:none}.nav-links a{padding:9px 12px;font-size:13.5px}}
+@media(max-width:980px){
+  nav{padding:8px 8px 8px 10px;border-radius:18px;top:10px}
+  nav.scrolled{padding:8px 8px 8px 10px}
+  .brand-mark{width:36px;height:36px;border-radius:11px;font-size:14px}
+  .brand-txt b{font-size:16px;letter-spacing:2px}
+  .brand-txt small{font-size:9.5px;letter-spacing:1.2px}
+  .nav-right{gap:8px}
+  .nav-cta{width:44px;height:44px;padding:0;justify-content:center;border-radius:13px;background:#1f9d55}
+  .nav-cta span{display:none}
+  .nav-cta .ico{width:20px;height:20px}
+  .burger{border-radius:13px}
+}
+@media(max-width:360px){.brand-txt small{display:none}}
 </style>
 </head>
 <body>
@@ -765,18 +822,25 @@ html,body{overflow-x:clip}
 <div class="blobs"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
 <div id="cur"></div><div id="cdot"></div>
 
-<nav id="nav">
-  <a href="#home" class="logo logo-text">SHAHJAHAN</a>
+<nav id="nav" aria-label="Main">
+  <a href="#home" class="brand" aria-label="Shahjahan Jhangir, home">
+    <span class="brand-mark">SJ</span>
+    <span class="brand-txt"><b>SHAHJAHAN</b><small>Marketing Specialist</small></span>
+  </a>
   <ul class="nav-links" id="links">
-    <li><a href="#home" class="active">Home</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#contact">Contact</a></li>
+    <span class="nav-pill" id="navPill" aria-hidden="true"></span>
   </ul>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="nav-right">
+    <span class="nav-status"><i></i>Available</span>
+    <a href="https://wa.me/923151812827?text=Assalam%20o%20Alaikum%20Shahjahan%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" class="nav-cta"><svg class="ico"><use href="#wa"/></svg><span>Let's Talk</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
 </nav>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1091,11 +1155,15 @@ const pw=document.getElementById('pw');
 addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;pw.querySelectorAll('.chipf').forEach((c,i)=>c.style.translate=`${x*(16+i*10)}px ${y*(16+i*10)}px`)});
 
 // Scroll stuff
+let lastY=0;function smartNav(y){if(document.documentElement.classList.contains('menu-open'))return;const d=y-lastY;if(y>400&&d>6)nav.classList.add('hide');else if(d<-6||y<400)nav.classList.remove('hide');lastY=y;
+  const nb=nav.getBoundingClientRect(),mid=nb.top+nb.height/2;let dark=false;document.querySelectorAll('.signature,.contact,.marquee').forEach(s=>{const r=s.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid)dark=true});nav.classList.toggle('on-dark',dark)}
+function movePill(){const p=document.getElementById('navPill'),a=document.querySelector('.nav-links a.active');if(!p)return;if(!a){p.classList.remove('show');return}p.style.left=a.parentElement.offsetLeft+'px';p.style.width=a.offsetWidth+'px';p.classList.add('show')}
+addEventListener('resize',movePill);if(document.fonts)document.fonts.ready.then(movePill);
 const nav=document.getElementById('nav'),bar=document.getElementById('bar'),tt=document.getElementById('toTop');
 const secs=[...document.querySelectorAll('section[id]')],na=[...document.querySelectorAll('.nav-links a')];
 addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
-  nav.classList.toggle('scrolled',y>30);tt.classList.toggle('show',y>500);bar.style.width=(y/h*100)+'%';
-  let c='home';secs.forEach(s=>{if(y>=s.offsetTop-200)c=s.id});na.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+c));
+  nav.classList.toggle('scrolled',y>30);smartNav(y);tt.classList.toggle('show',y>500);bar.style.width=(y/h*100)+'%';
+  let c='home';secs.forEach(s=>{if(y>=s.offsetTop-200)c=s.id});na.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+c));movePill();
 },{passive:true});
 tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 const bg=document.getElementById('burger'),lk=document.getElementById('links');
