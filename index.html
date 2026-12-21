@@ -569,11 +569,193 @@ mark.hl{background:linear-gradient(transparent 58%,var(--peach-soft) 58%,var(--p
 .wa-tip{left:auto;right:70px;transform:translateX(8px)}
 @media(max-width:980px){.wa-float{left:auto;right:16px;bottom:80px}#toTop{right:18px;bottom:20px;width:46px;height:46px}}
 .fstatus.info{display:block;background:#fff6e5;color:#8a5a12}
+
+/* ================= MOBILE VIP LAYER ================= */
+html,body{overflow-x:clip}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+*{-webkit-tap-highlight-color:transparent}
+.field input,.field textarea{font-size:16px}
+.mnav{display:none}
+.swipe-dots{display:none}
+@media(max-width:980px){
+  .nav-links{display:none!important}
+  nav{top:10px;padding:10px 12px 10px 20px;width:calc(100% - 24px)}
+  nav.scrolled{padding:8px 10px 8px 18px}
+  .logo-text{font-size:19px;letter-spacing:2px}
+  .burger{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-content:center;gap:0;padding:0}
+  .burger span{width:18px;height:2px;background:#fff;margin:2.5px 0}
+  .mnav{display:block;position:fixed;inset:0;z-index:200;visibility:hidden;pointer-events:none}
+  .mnav::before{content:'';position:absolute;inset:0;background:var(--ink);clip-path:circle(0% at calc(100% - 40px) 36px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+  .mnav.open{visibility:visible;pointer-events:auto}
+  .mnav.open::before{clip-path:circle(150% at calc(100% - 40px) 36px)}
+  .mnav-in{position:relative;height:100%;display:flex;flex-direction:column;padding:22px 24px calc(28px + env(safe-area-inset-bottom));color:#fff;overflow-y:auto}
+  .mnav-top{display:flex;justify-content:space-between;align-items:center}
+  .mnav-brand{font-family:var(--serif);font-weight:700;letter-spacing:2px;font-size:19px;opacity:0;transition:.4s .3s}
+  .mnav-x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;position:relative;cursor:pointer}
+  .mnav-x span{position:absolute;left:50%;top:50%;width:18px;height:2px;background:#fff;transform:translate(-50%,-50%) rotate(45deg)}
+  .mnav-x span+span{transform:translate(-50%,-50%) rotate(-45deg)}
+  .mnav-links{list-style:none;margin:auto 0;padding:30px 0}
+  .mnav-links li{overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08)}
+  .mnav-links a{display:flex;align-items:baseline;gap:16px;padding:12px 0;font-family:var(--serif);font-size:clamp(30px,9vw,44px);font-weight:500;color:#fff;transform:translateY(110%);transition:transform .6s cubic-bezier(.2,.8,.2,1),color .3s}
+  .mnav-links a i{font-family:var(--sans);font-style:normal;font-size:12px;color:var(--peach);letter-spacing:1px}
+  .mnav-links a:active{color:var(--peach)}
+  .mnav.open .mnav-brand{opacity:1}
+  .mnav.open .mnav-links a{transform:none}
+  .mnav.open .mnav-links li:nth-child(1) a{transition-delay:.25s}.mnav.open .mnav-links li:nth-child(2) a{transition-delay:.3s}.mnav.open .mnav-links li:nth-child(3) a{transition-delay:.35s}.mnav.open .mnav-links li:nth-child(4) a{transition-delay:.4s}.mnav.open .mnav-links li:nth-child(5) a{transition-delay:.45s}.mnav.open .mnav-links li:nth-child(6) a{transition-delay:.5s}.mnav.open .mnav-links li:nth-child(7) a{transition-delay:.55s}
+  .mnav-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;opacity:0;transform:translateY(20px);transition:.5s .55s}
+  .mnav.open .mnav-foot{opacity:1;transform:none}
+  .mnav-foot .btn{justify-content:center;padding:15px 10px}
+  .mnav-note{text-align:center;color:#8e97a6;font-size:12px;margin-top:16px;opacity:0;transition:.5s .6s}
+  .mnav.open .mnav-note{opacity:1}
+  html.menu-open,html.menu-open body{overflow:hidden}
+  html.menu-open .wa-float,html.menu-open #toTop{opacity:0;pointer-events:none}
+
+  /* spacing */
+  .sec{padding:72px 0}
+  .sec-head{margin-bottom:38px}
+  .sec-head h2{font-size:clamp(30px,8.4vw,40px);letter-spacing:-.5px}
+  .tag{font-size:12px}
+
+  /* hero */
+  .hero{min-height:auto;padding:104px 0 70px;gap:56px}
+  .hello{font-size:12.5px;padding:7px 14px 7px 12px}
+  .hero h1{font-size:clamp(38px,11.4vw,58px);margin:20px 0 12px;letter-spacing:0}
+  .roles{font-size:17px;min-height:30px}
+  .lead{font-size:15.5px;margin:16px 0 26px}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btns .btn{justify-content:center;padding:15px 12px;font-size:14px}
+  .hero-meta{margin-top:28px;gap:14px 20px;justify-content:space-between}
+  .hero-meta strong{font-size:28px}
+  .hero-meta .socials{width:100%;justify-content:flex-start}
+  .photo-wrap{width:min(320px,80vw)}
+  .scroll-hint{display:none}
+
+  /* marquee */
+  .marquee{padding:18px 0;margin:0 -20px}
+  .marquee span{font-size:21px;padding:0 20px;gap:40px}
+
+  /* about */
+  .about{gap:56px}
+  .ab-h{font-size:clamp(30px,8.6vw,40px)}
+  .about-txt .ab-lead{font-size:19px}
+  .ab-tabs{display:flex;width:100%}
+  .ab-tabs button{flex:1;padding:10px 6px}
+  .ab-panes{min-height:0}
+  .ab-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ab-foot .btn{justify-content:center;padding:15px 10px}
+  .signature-name{grid-column:1/-1;text-align:center;margin:6px 0 0}
+  .facts{padding:4px 16px}
+  .facts span{font-size:13px}
+
+  /* services: swipe carousel */
+  .serv{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -4vw;padding:6px 4vw 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .serv::-webkit-scrollbar{display:none}
+  .s-card{flex:0 0 82%;scroll-snap-align:center;padding:30px 24px;transform:none!important}
+  .s-card h3{font-size:23px}
+  .swipe-dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
+  .swipe-dots i{width:7px;height:7px;border-radius:6px;background:var(--line);transition:.35s}
+  .swipe-dots i.on{width:22px;background:var(--ink)}
+
+  /* process */
+  .process{padding:34px 18px}
+  .p-head{margin-bottom:30px}
+  .p-head h2{font-size:clamp(28px,8vw,36px)}
+  .steps{grid-template-columns:1fr 1fr!important;gap:26px 12px}
+  .sic{width:58px;height:58px;margin-bottom:12px}
+  .sic .ico{width:22px;height:22px}
+  .step h4{font-size:19px}
+  .step p{font-size:12.5px;line-height:1.5}
+
+  /* signature */
+  .signature{padding:72px 0;margin:10px 0 70px}
+  .sig-photo{max-width:280px;width:100%;margin:0 auto}
+  .sp-tag{font-size:15px;padding:10px 14px;right:-14px;bottom:24px}
+  .signature h2{font-size:clamp(25px,7vw,32px)}
+  .qmark{width:40px;height:40px;margin:20px 0 6px}
+  .sig-pts{gap:10px}
+  .sig-pts div{padding:13px 14px}
+  .signature .btns .btn{padding:15px 8px;font-size:13.5px}
+
+  /* experience */
+  .exp{padding:28px 18px;gap:28px}
+  .exp h3{font-size:28px}
+  .exp-years{margin-top:22px;padding:14px 16px}
+  .exp-years strong{font-size:36px}
+  .duties{grid-template-columns:1fr;gap:8px}
+  .duties li{padding:12px 14px;font-size:14px}
+
+  /* skills */
+  .sk-box{padding:24px 18px;border-radius:22px}
+  .sk-box h4{font-size:22px}
+  .chip{padding:9px 15px;font-size:13px}
+
+  /* education */
+  .tl-item{margin-bottom:18px;gap:12px;grid-template-columns:44px 1fr}
+  .tl-line{left:22px}
+  .tl-dot{width:44px;height:44px}
+  .tl-dot .ico{width:18px;height:18px}
+  .tl-card{padding:18px}
+  .tl-card h3{font-size:18px}
+
+  /* contact */
+  .contact{padding:30px 18px;gap:30px;border-radius:26px}
+  .contact h2{font-size:clamp(30px,8.6vw,40px)}
+  .c-item{padding:12px 6px;margin-bottom:0}
+  .c-item span{font-size:15px}
+  form{padding:24px 18px;border-radius:22px}
+  .field input,.field textarea{padding:14px 16px}
+
+  /* footer */
+  footer{padding:20px 0 calc(100px + env(safe-area-inset-bottom))}
+  .f-top{flex-direction:column;align-items:flex-start;gap:22px;padding-bottom:26px}
+  .f-brand{gap:14px}
+  .f-top .fn{font-size:clamp(30px,9vw,44px)}
+  .f-top .btn{width:100%;justify-content:center}
+  .f-bot{flex-direction:column;align-items:flex-start;gap:16px}
+  .f-links{gap:10px 18px}
+
+  /* floating buttons with safe area */
+  .wa-float{bottom:calc(76px + env(safe-area-inset-bottom));right:16px}
+  #toTop{bottom:calc(16px + env(safe-area-inset-bottom));right:19px}
+  .wa-tip{display:none}
+}
+@media(max-width:380px){
+  .btns{grid-template-columns:1fr}
+  .ab-foot{grid-template-columns:1fr}
+  .mnav-foot{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+  .steps{grid-template-columns:1fr!important}
+}
+@media(min-width:600px) and (max-width:980px){
+  .s-card{flex-basis:46%}
+  .hero{padding-top:120px}
+  .photo-wrap{width:340px}
+  .sig-pts{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
 <div id="bar"></div>
 <div id="loader"><div class="ld"><div class="ld-photo"></div><div class="ld-name"><span>Shahjahan</span></div><div class="ld-dots"><i></i><i></i><i></i></div></div></div>
+<div class="mnav" id="mnav" aria-hidden="true">
+  <div class="mnav-in">
+    <div class="mnav-top"><span class="mnav-brand">SHAHJAHAN</span><button class="mnav-x" id="mnavX" aria-label="Close menu"><span></span><span></span></button></div>
+    <ol class="mnav-links">
+      <li><a href="#home"><i>01</i>Home</a></li>
+      <li><a href="#about"><i>02</i>About</a></li>
+      <li><a href="#services"><i>03</i>Services</a></li>
+      <li><a href="#experience"><i>04</i>Experience</a></li>
+      <li><a href="#skills"><i>05</i>Skills</a></li>
+      <li><a href="#education"><i>06</i>Education</a></li>
+      <li><a href="#contact"><i>07</i>Contact</a></li>
+    </ol>
+    <div class="mnav-foot">
+      <a href="https://wa.me/923151812827" target="_blank" rel="noopener" class="btn btn-wa"><svg class="ico"><use href="#wa"/></svg><span>WhatsApp</span></a>
+      <a href="mailto:sj828393@gmail.com" class="btn btn-light"><svg class="ico"><use href="#mail"/></svg>Email</a>
+    </div>
+    <p class="mnav-note">Marketing Specialist · Karachi, Pakistan</p>
+  </div>
+</div>
 <div class="blobs"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
 <div id="cur"></div><div id="cdot"></div>
 
@@ -588,7 +770,7 @@ mark.hl{background:linear-gradient(transparent 58%,var(--peach-soft) 58%,var(--p
     <li><a href="#education">Education</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -734,7 +916,7 @@ mark.hl{background:linear-gradient(transparent 58%,var(--peach-soft) 58%,var(--p
 <!-- SERVICES -->
 <section class="wrap sec" id="services" style="padding-top:20px">
   <div class="sec-head center reveal"><span class="tag"><svg class="ico"><use href="#spark"/></svg> What I Do</span><h2>Areas of <em class="grad">expertise</em></h2><p class="sub-c">Three areas where I add value to a business, from first idea to final result.</p></div>
-  <div class="serv">
+  <div class="serv" id="serv">
     <div class="s-card tilt reveal" style="--c:var(--blue-soft);--k:var(--blue)"><span class="no">01</span><div class="ic"><svg class="ico"><use href="#mega"/></svg></div><h3>Marketing</h3><p>Online and offline campaigns, influencer partnerships, social marketing and brand awareness that drives real results.</p><ul><li>Campaigns</li><li>Influencers</li><li>Social</li></ul></div>
     <div class="s-card tilt reveal d1" style="--c:var(--peach-soft);--k:#d9824f"><span class="no">02</span><div class="ic"><svg class="ico"><use href="#bag"/></svg></div><h3>Merchandising</h3><p>Raw material procurement, e-commerce presence and client loyalty programs that keep customers coming back.</p><ul><li>Procurement</li><li>E-commerce</li><li>Loyalty</li></ul></div>
     <div class="s-card tilt reveal d2" style="--c:var(--sage);--k:#3f7a52"><span class="no">03</span><div class="ic"><svg class="ico"><use href="#search"/></svg></div><h3>Research &amp; Development</h3><p>Market and customer research, international outreach and regulatory compliance to guide smart decisions.</p><ul><li>Research</li><li>Outreach</li><li>Compliance</li></ul></div>
@@ -911,10 +1093,17 @@ addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scroll
 },{passive:true});
 tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 const bg=document.getElementById('burger'),lk=document.getElementById('links');
-bg.onclick=()=>{lk.classList.toggle('open');bg.classList.toggle('x')};
+const mnav=document.getElementById('mnav');
+const setMenu=o=>{mnav.classList.toggle('open',o);bg.classList.toggle('x',o);bg.setAttribute('aria-expanded',o);mnav.setAttribute('aria-hidden',!o);document.documentElement.classList.toggle('menu-open',o);if(window.__lenis){o?__lenis.stop():__lenis.start()}};
+bg.onclick=()=>setMenu(!mnav.classList.contains('open'));document.getElementById('mnavX').onclick=()=>setMenu(false);
+mnav.querySelectorAll('.mnav-links a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 lk.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{lk.classList.remove('open');bg.classList.remove('x')}));
 
 
+// Services swipe dots (mobile)
+(()=>{const s=document.getElementById('serv');if(!s)return;const d=document.createElement('div');d.className='swipe-dots';d.innerHTML=[...s.children].map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('');s.after(d);
+ s.addEventListener('scroll',()=>{const i=Math.round(s.scrollLeft/(s.children[0].offsetWidth+14));[...d.children].forEach((x,k)=>x.classList.toggle('on',k===i))},{passive:true})})();
 // About tabs
 (()=>{const tabs=[...document.querySelectorAll('.ab-tabs button')],panes=[...document.querySelectorAll('.ab-pane')],ind=document.querySelector('.ab-ind');
  const move=b=>{ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px'};
